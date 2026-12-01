@@ -8,7 +8,6 @@ class day_1:
     def __init__(self):
         self.FILE = "input_d1.txt"
         self.list = self._load_list()
-        self.top_3 = self._set_top_3()
 
         
     def _load_list(self):
@@ -22,12 +21,16 @@ class day_1:
 
         return list(counts.items())
 
-    
-    def _set_top_3(self):
+
+    def find_3(self, top=True):
+        """
+        top is true by default, setting this to false will give us the bottom
+        3, allowing us to find the most or least occuring 3 items.
+        """
         top_3 = []
         for i in self.list:
             top_3.append(i)
-            top_3.sort(key=lambda pair: pair[1], reverse=True)
+            top_3.sort(key=lambda pair: pair[1], reverse=top)
             if len(top_3) > 3:
                 top_3.pop()
 
@@ -35,12 +38,23 @@ class day_1:
             
         
     def show_top_3(self):
-        for id, _ in self.top_3:
+        top_3 = self.find_3()
+        for id, _ in top_3:
             print(f"{id}")
 
-            
-    def multiply_top_3(self):
+
+    def show_bottom_3(self):
+        bottom_3 = self.find_3(top=False)
+        for id, _ in bottom_3:
+            print(f"{id}")
+
+
+    def multiply_top_3(self, initial_top=True):
         value = 1
-        for id, _ in self.top_3:
+        set_of_3 = self.find_3(top=initial_top)
+
+        print(set_of_3)
+        
+        for id, _ in set_of_3:
             value = value * id
         return value
