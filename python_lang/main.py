@@ -18,6 +18,8 @@ def main(input):
         d2 = day_2()
         total_distance = d2.calculate_distance()
         print(f"Total distance traveled: {total_distance}")
+        opt_distance = d2.calc_longest_distance()
+        print(f"Optimal distance: {opt_distance}")
     else:
         print("Day number not supported right now")
 
